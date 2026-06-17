@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Display Controller</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Bus Display Controller</h2>
+        <div class="status-container">
+            <span id="status" class="status-badge disconnected">Status: Disconnected</span>
+        </div>
+
+        <div class="flex-row" style="margin-bottom: 24px;">
+            <div><button id="btnConnect" class="btn-connect" onclick="connectSerial()">1. Connect to Arduino</button>
+            </div>
+            <div><button id="btnDisconnect" class="btn-disconnect" onclick="disconnectSerial()"
+                    disabled>Disconnect</button></div>
+        </div>
+
+        <div class="section">
+            <h3>Header & Colors</h3>
+            <div class="flex-row">
+                <div>
+                    <label>Station Name:</label>
+                    <input type="text" id="stnName" value="STN: DADAR (W)">
+                </div>
+                <div>
+                    <label>Current Time:</label>
+                    <input type="text" id="timeStr" value="12:30 PM">
+                </div>
+            </div>
+
+            <div class="color-pickers-grid">
+                <div class="color-picker-wrapper">
+                    <label>Background</label>
+                    <input type="color" id="colBg" value="#14141E">
+                </div>
+                <div class="color-picker-wrapper">
+                    <label>Header Text</label>
+                    <input type="color" id="colHdr" value="#FF8C00">
+                </div>
+                <div class="color-picker-wrapper">
+                    <label>Main Text</label>
+                    <input type="color" id="colTxt" value="#FFFFFF">
+                </div>
+                <div class="color-picker-wrapper">
+                    <label>Route Color</label>
+                    <input type="color" id="colRt" value="#FFFF00">
+                </div>
+            </div>
+            <button class="btn-action" onclick="sendConfig()">2. Update Layout & Colors</button>
+        </div>
+
+        <div class="section">
+            <h3>Live Bus Queue & Simulation</h3>
+            
+            <!-- Form to add new bus to queue -->
+            <div class="add-bus-form" style="margin-bottom: 20px;">
+                <div class="flex-row">
+                    <div>
+                        <label>Route</label>
+                        <input type="text" id="newRt" placeholder="e.g. C-11">
+                    </div>
+                    <div>
+                        <label>Destination</label>
+                        <input type="text" id="newDst" placeholder="e.g. Colaba">
+                    </div>
+                    <div>
+                        <label>ETA (min)</label>
+                        <input type="number" id="newEta" placeholder="e.g. 5">
+                    </div>
+                </div>
+                <button class="btn-action" style="margin-top: 12px; padding: 10px 16px;" onclick="addBusToQueue()">Add Bus to Queue</button>
+            </div>
+
+            <!-- Live Queue Tables -->
+            <div class="queue-container">
+                <h4 style="font-size: 14px; color: #a7f3d0; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">ACTIVE ON DISPLAY (Top 3)</h4>
+                <table class="queue-table active-table">
+                    <thead>
+                        <tr>
+                            <th>Route</th>
+                            <th>Destination</th>
+                            <th>ETA</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activeQueueBody">
+                        <!-- Dynamic -->
+                    </tbody>
+                </table>
+
+                <h4 style="font-size: 14px; color: #94a3b8; margin-top: 20px; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">UPCOMING QUEUE</h4>
+                <table class="queue-table upcoming-table">
+                    <thead>
+                        <tr>
+                            <th>Route</th>
+                            <th>Destination</th>
+                            <th>ETA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="upcomingQueueBody">
+                        <!-- Dynamic -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex-row" style="margin-top: 20px;">
+                <div><button class="btn-connect" id="btnSimToggle" style="margin-top: 0;" onclick="toggleSimulation()">Start Bus Simulation</button></div>
+                <div><button class="btn-disconnect" style="margin-top: 0;" onclick="resetBusQueue()">Reset Queue to Demo</button></div>
+            </div>
+        </div>
+
+        <div class="section" style="margin-bottom: 0;">
+            <h3>System Console</h3>
+            <div id="consoleLog" class="console-box">
+                <div class="log-line system">[System] Dashboard loaded. Click 'Connect to Arduino' to start.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
